@@ -1,0 +1,60 @@
+:root {
+  /* --bg-page:        #14191b;    */
+  --bg-surface:     #ffffff;   
+  --bg-muted:       #e6eaec;  
+
+  --brand-900:      #1a1a1a;   
+  --brand-800:      #1e2629;  /* Хедер */
+  --nav-background:  #32393c; 
+  --brand-600:      #4a4a4a;   
+  --brand-500:      #6f9583;   
+
+  --accent:         #eab308;   
+  --accent-hover:   #ca8a04;
+  --accent-soft:    #e8d5b3;   
+
+  --text-on-dark:   #f5efe4;   
+  --text-primary:   #2b2b28;   
+  --text-secondary: #6b6658;   
+  --text-muted:     #9a9488;
+
+  --border:         #d9d0bd;
+  --border-strong:  #b8ad95;
+
+  --tree-link:      #c2b299;   /* линии между карточками */
+  --tree-card-bg:   #ffffff;
+
+  --primary-font:   'Manrope', sans-serif;
+  --heading-font:   'Golos Text', sans-serif;
+  --heading-weight: 700;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--primary-font);
+  font-size: 16px;
+  /* background-color: var(--bg-page); */
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Ссылка */
+a {
+  text-decoration: none;
+  color: var(--text-on-dark);
+}
+
+h2 {
+  font-family: var(--heading-font);
+  font-weight: var(--heading-weight);
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 20px;
+}

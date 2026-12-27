@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Авторизация</title>
+    </head>
+    <body>
+        <div class="authorization-window" style="max-width: 300px;">
+            <h1>Добро пожаловать</h1>
+            <div class="input-window" style="display: flex; flex-direction: column; max-width: 240px;">
+                <input type="text" id="input-login" placeholder="Логин">
+                <input type="password" id="input-password" placeholder="Пароль">
+                <div class="radio-check">
+                    <input type="checkbox" id="toggle-password"><span>Показать пароль</span>
+                </div>
+                <button type="submit" id="auth-btn">Войти</button>
+            </div>
+        </div>
+        <script src="assets/js/auth.js"></script>
+    </body>
+</html>

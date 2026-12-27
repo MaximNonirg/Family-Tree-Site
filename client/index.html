@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Генеалогическое древо</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/family-chart@0.9.0/dist/styles/family-chart.css">
+        <link rel="stylesheet" href="assets/css/global.css">
+        <link rel="stylesheet" href="assets/css/layout.css">
+        <link rel="stylesheet" href="assets/css/components.css">
+        <link rel="icon" href="assets/images/tree-icon.ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Manrope:wght@200..800&family=Outfit:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header class="header">
+            <div class="header-logo">
+                <img src="assets/images/Скользкая дорога.png" class="logo-icon">
+                <span class="logo-text">Родословная</span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Главная</a></li>
+                    <li><a href="#">Моё древо</a></li>
+                    <li><button class="btn btn-primary">Авторизоваться</button></li>
+                </ul>
+            </nav>
+        </header>
+        <nav class="controls-btns">
+            <ul>
+                <li><span class="control-action is-active">Добавить</span></li>
+                <li><span class="control-action">Список</span></li>
+            </ul>
+        </nav>
+        <div class="main-container">
+            <div class="persons-controls">
+                <!-- Вкладка "Добавить человека" -->
+                <div class="person-add-panel">
+                    <h2 class="title">Добавить человека</h2>
+                    <form id="person-form" class="person-panel">
+                        <input type="text" class="field" id="new-name" placeholder="Имя" required>
+                        <input type="text" class="field" id="new-surname" placeholder="Фамилия" required>
+                        <input type="date" class="field" id="new-date-birth" required>
+                        <select id="gender-select" class="field" required>
+                            <option value="" disabled selected>Пол</option>
+                            <option value="male">Мужской</option>
+                            <option value="female">Женский</option>
+                        </select>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Добавить в древо</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="person-list-panel" id="persons-list-panel">
+                    <h2 class="title">Общий список с людьми</h2>
+                </div>
+            </div>
+            <div class="tree-content">
+                <main class="content">
+                    <span id="cards-count" class="cards-count"></span>
+                    <div id="FamilyChart" class="f3"></div>
+                </main>
+            </div>
+            <div class="person-edit-panel">
+                <form id="link-form" class="link-form">
+                    <h2 class="title">Связать с человеком</h3>
+                    <select id="link-person" class="field" required>
+                        <option value="" disabled selected>Кто</option>
+                    </select>
+                    <select id="link-type" class="field" required>
+                        <option value="" disabled selected>Кем приходится выбранному</option>
+                        <option value="mother">Мама</option>
+                        <option value="father">Папа</option>
+                        <option value="child">Ребёнок</option>
+                        <option value="spouse">Супруг(а)</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Связать</button>
+                </form>
+                <div class="person-edit-tabs">
+                    <!-- Кнопки вкладок -->
+                    <div class="tab-list">
+                        <button class="tab-name" data-tab="tab-main">Сведения</button>
+                        <button class="tab-name" data-tab="tab-bio">Биография</button>
+                        <button class="tab-name" data-tab="tab-audio">Аудиофайлы</button>
+                        <button class="tab-name" data-tab="tab-photo">Фотографии</button>
+                        <button class="tab-name" data-tab="tab-video">Видеофайлы</button>
+                        <button class="tab-name" data-tab="tab-memories">Воспоминания</button>
+                    </div>
+
+                    <!-- Вкладка "Сведения" -->
+                    <div id="tab-main" class="tab-content active">
+                        <div class="person-info-panel">
+                            <input type="text" class="field" id="upd-name" placeholder="Имя">
+                            <input type="text" class="field" id="upd-surname" placeholder="Фамилия">
+                            <input type="date" class="field" id="upd-date-birth" placeholder="Дата рождения">
+                            <select id="upd-gender" class="field">
+                                <option value="M">Мужской</option>
+                                <option value="F">Женский</option>
+                                <option value="U">Неизвестно</option>
+                            </select>
+                            <div>
+                                <input type="checkbox" name="is-alive" value="yes" checked>Человек жив?
+                            </div>
+                            <input type="text" class="field" id="upd-date-death" placeholder="Дата смерти">
+                        </div>
+                    </div>
+
+                    <!-- Вкладка "Биография" -->
+                    <div id="tab-bio" class="tab-content person-bio-panel">
+                        <textarea id="bio-text" class="field bio-textarea"
+                            placeholder="Расскажите о человеке: где родился, кем работал, чем запомнился..."></textarea>
+                        <div class="tab-toolbar">
+                            <button type="button" class="btn btn-primary" id="bio-save-btn">Сохранить</button>
+                            <button type="button" class="btn btn-danger" id="bio-cancel-btn">Отмена</button>
+                        </div>
+                    </div>
+
+                    <!-- Вкладка "Аудио" -->
+                    <div id="tab-audio" class="tab-content">
+                        <div class="tab-toolbar">
+                            <button type="button" class="btn btn-primary">+ Загрузить аудио</button>
+                        </div>
+                        <ul class="audio-list">
+                            <li class="audio-item">
+                                <button type="button" class="audio-play" aria-label="Воспроизвести">▶</button>
+                                <div class="audio-info">
+                                    <span class="audio-title">Рассказ о детстве в деревне</span>
+                                    <div class="audio-progress"><div class="audio-progress-fill" style="width: 35%"></div></div>
+                                </div>
+                                <span class="audio-duration">04:12</span>
+                            </li>
+                            <li class="audio-item">
+                                <button type="button" class="audio-play" aria-label="Воспроизвести">▶</button>
+                                <div class="audio-info">
+                                    <span class="audio-title">Поздравление с юбилеем, 1990</span>
+                                    <div class="audio-progress"><div class="audio-progress-fill" style="width: 0%"></div></div>
+                                </div>
+                                <span class="audio-duration">01:47</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Вкладка "Фотографии" -->
+                    <div id="tab-photo" class="tab-content">
+                        <div class="media-grid">
+                            <!-- <div class="media-tile">
+                                <img src="assets/images/Дорожные работы.png">
+                                <span>Введутся 'дорожные' работы</span>
+                            </div>
+                            <button type="button" class="btn btn-primary">+<span>Добавить</span></button> -->
+                        </div>
+                    </div>
+
+                    <!-- Вкладка "Видео" -->
+                    <div id="tab-video" class="tab-content">
+                         <div class="empty-state">
+                            <p class="empty-state-title">Видео пока нет</p>
+                            <p class="empty-state-text">Загрузите семейные записи: свадьбы, праздники, интервью с родственниками</p>
+                            <button type="button" class="btn btn-primary">+ Загрузить видео</button>
+                        </div>
+                    </div>
+
+                    <!-- Вкладка "Воспоминания" -->
+                    <div id="tab-memories" class="tab-content">
+                        <div class="memory-add">
+                            <p>Добавление / редактирование</p>
+                            <input type="text" id="upd-memory-text" placeholder="Введите воспоминание">
+                            <input type="text" id="upd-memory-author" placeholder="Автор">
+                            <input type="date" id="upd-memory-date" placeholder="Дата">
+                            <div class="memory-add-buttons">
+                                <button type="button" id="memory-save-btn">Сохранить</button>
+                                <button type="button" id="memory-delete-btn">Удалить</button>
+                                <button type="button" id="memory-cancel-btn">Отмена</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary">+ Добавить воспоминание</button>
+                    </div>
+            
+                    <div class="person-actions">
+                        <button type="button" class="btn btn-primary" id="edit-btn">Изменить</button>
+                        <button type="button" class="btn btn-danger" id="delete-btn">Удалить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <div class="footer-left">
+                <p>2026 Родовое дерево. Все права защищены</p>
+            </div>
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="#">О проекте</a></li>
+                    <li><a href="#">Помощь</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </nav>
+        </footer>
+        <script type="module" src="assets/js/crud.js"></script>
+        <script type="module" src="assets/js/script.js"></script>
+    </body>
+</html>

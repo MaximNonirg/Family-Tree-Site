@@ -1,0 +1,40 @@
+# Зависимости Node.js (в корне, в client/ и в server/)
+node_modules/
+**/node_modules/
+
+# Загружаемые пользователями файлы (оставляем саму папку и .gitkeep)
+uploads/*
+!uploads/.gitkeep
+
+# Секреты и переменные окружения (для server/ и client/)
+.env
+.env.*
+!.env.example
+
+# Логи и кэш npm / Node
+*.log
+npm-debug.log*
+.npm
+.cache/
+
+# Если появится сборка фронта или бэка
+dist/
+build/
+
+# Настройки редакторов и ОС
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Временные файлы и исходники графики
+*.tmp
+*.bak
+*.swp
+*~
+*.psd
+*.kra
+*.kra~
