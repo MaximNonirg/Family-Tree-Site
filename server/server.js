@@ -592,7 +592,7 @@ function verifyPassword(password, stored) {
     return derived.length === original.length && crypto.timingSafeEqual(derived, original);
 }
 
-app.post('api/users/login', async (req, res) => {
+app.post('/api/users/login', async (req, res) => {
     const login = String(req.body?.login || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
 
@@ -604,7 +604,7 @@ app.post('api/users/login', async (req, res) => {
         if (!user || !verifyPassword(password, user.password_hash)) {
             return res.status(401).json({ error: 'Неверный логин или пароль' });
         }
-        res.json({ user: { id: user.id, login: user.login, role: user.role } });
+        res.json({ user: { id: user.id, login: user.login, role: user.user_role } });
     } catch {
         res.status(500).json({ error: 'Ошибка входа' });
     }
